@@ -1,18 +1,38 @@
 import { createSlice } from '@reduxjs/toolkit';
+import api from '../api/axios.js';
+import { INITIAL_STATE } from './constants/constants.js';
 
-const initialState = {
-  vehicles: [],
-  total: 0,
-  filters: {},
-  favourites: [],
-  loading: false,
-  error: null
-}
-
-const vehiclesSlice = createSlice({
+/**
+ * Reducer
+ */
+const { reducer, actions } = createSlice({
   name: 'vehicles',
-  initialState,
-  reducers: {}
-})
+  initialState: INITIAL_STATE,
+  reducers: {
+    saveVehicles(state, action) {
+      state.vehicles = action.payload;
+    },
+    setFilters(state, action) {
+      state.filters = action.payload;
+    },
+    clearVehicles(state) {
+      state.vehicles = [];
+      state.total = 0;
+    },
+  },
+});
 
-export default vehiclesSlice.reducer;
+export default reducer;
+
+/**
+ * Actions
+ */
+export const { saveVehicles } = actions;
+
+/**
+ * Dispatchers
+ */
+export const handleGetVehicles = () => async (dispatch) => {
+  const res = await api.get('/campers');
+  dispatch(saveVehicles(res.data.items));
+};
