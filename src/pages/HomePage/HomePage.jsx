@@ -1,17 +1,8 @@
-import React, { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { handleGetVehicles } from '../../redux/vehiclesSlice.js';
+import React from 'react';
+import s from './HomePage.module.css';
 
 function HomePage() {
-  const dispatch = useDispatch();
-  useEffect(() => {
-    try {
-      dispatch(handleGetVehicles());
-    } catch (error) {
-      console.error(error);
-    }
-  }, [dispatch]);
-  return <div>Home</div>;
+  return <div className={s.homePage}>Home</div>;
 }
 
 export default HomePage;

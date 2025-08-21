@@ -19,20 +19,41 @@ const { reducer, actions } = createSlice({
       state.vehicles = [];
       state.total = 0;
     },
+    setLoading(state, action) {
+      state.loading = action.payload;
+    },
+    setError: (state, action) => {
+      state.error = action.payload;
+    },
   },
 });
 
 export default reducer;
 
 /**
+ * Selectors
+ */
+export const selectVehicles = (state) => state.vehicles.vehicles;
+export const selectIsLoading = (state) => state.vehicles.loading;
+export const selectIsError = (state) => state.vehicles.error;
+/**
  * Actions
  */
-export const { saveVehicles } = actions;
+export const { saveVehicles, setFilters, clearVehicles, setLoading, setError } =
+  actions;
 
 /**
  * Dispatchers
  */
 export const handleGetVehicles = () => async (dispatch) => {
-  const res = await api.get('/campers');
-  dispatch(saveVehicles(res.data.items));
+  try {
+    dispatch(setLoading(true));
+    dispatch(setError(null));
+    const res = await api.get('/campers');
+    dispatch(saveVehicles(res.data.items));
+  } catch (err) {
+    dispatch(setError(err.message || 'Failed to load vehicles'));
+  } finally {
+    dispatch(setLoading(false));
+  }
 };
