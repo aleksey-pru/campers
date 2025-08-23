@@ -5,12 +5,10 @@
 }
 
 .nav {
-
     width: 138px;
     height: 24px;
     display: flex;
     gap: 30px;
-
 }
 
 .navLink {

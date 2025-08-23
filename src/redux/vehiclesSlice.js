@@ -12,9 +12,6 @@ const { reducer, actions } = createSlice({
     saveVehicles(state, action) {
       state.vehicles = action.payload;
     },
-    setFilters(state, action) {
-      state.filters = action.payload;
-    },
     clearVehicles(state) {
       state.vehicles = [];
       state.total = 0;
@@ -39,8 +36,7 @@ export const selectIsError = (state) => state.vehicles.error;
 /**
  * Actions
  */
-export const { saveVehicles, setFilters, clearVehicles, setLoading, setError } =
-  actions;
+export const { saveVehicles, clearVehicles, setLoading, setError } = actions;
 
 /**
  * Dispatchers
