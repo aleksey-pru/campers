@@ -198,7 +198,6 @@ function Filters() {
             </div>
           </label>
 
-          {/* Fully Integrated */}
           <label className={s.button}>
             <input
               type="radio"
@@ -223,7 +222,6 @@ function Filters() {
             </div>
           </label>
 
-          {/* Alcove */}
           <label className={s.button}>
             <input
               type="radio"
@@ -249,10 +247,14 @@ function Filters() {
           </label>
         </div>
       </div>
-      <button onClick={handleReset}>Reset Filters</button>
-      <button className={s.searchBtn} onClick={handleSearch}>
-        Search
-      </button>
+      <div className={s.btnContainer}>
+        <button className={s.resetBtn} onClick={handleReset}>
+          Reset Filters
+        </button>
+        <button className={s.searchBtn} onClick={handleSearch}>
+          Search
+        </button>
+      </div>
     </div>
   );
 }

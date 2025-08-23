@@ -5,12 +5,18 @@ function Reviews({ reviews }) {
   return (
     <div className={s.reviews}>
       <h3>Reviews</h3>
+
       {reviews.length === 0 ? (
         <p>No reviews yet.</p>
       ) : (
         reviews.map((r, i) => (
           <div key={i} className={s.review}>
-            <strong>{r.reviewer_name}</strong> ⭐{r.reviewer_rating}
+            <div className={s.nameRatingContainer}>
+              <div className={s.firstLetter}>
+                {r.reviewer_name[0].toUpperCase()}
+              </div>
+              <strong>{r.reviewer_name}</strong> ⭐{r.reviewer_rating}
+            </div>
             <p>{r.comment}</p>
           </div>
         ))

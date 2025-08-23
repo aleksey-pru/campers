@@ -68,18 +68,11 @@ function Catalog() {
       return true;
     });
   }, [vehiclesArray, filters]);
-  // const vehicles = useMemo(() => {
-  //   return vehiclesArray.map((vehicle) => ({
-  //     ...vehicle,
-  //     displayName: `${vehicle.name} (${vehicle.location})`,
-  //   }));
-  // }, [vehiclesArray]);
 
   if (loading) return <Loader />;
   if (error) return <div>Error: {error}</div>;
 
   const canLoadMore = itemsToShow < filteredVehicles.length;
-  const currentVehicles = filteredVehicles.slice(0, itemsToShow);
   return (
     <div className={s.catalog}>
       <aside className={s.sidebar}>
