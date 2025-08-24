@@ -5,13 +5,35 @@ import { useSelector } from 'react-redux';
 import { selectVehicles } from '../../redux/vehiclesSlice.js';
 import Reviews from '../../components/Reviews/Reviews.jsx';
 import Features from '../../components/Features/Features.jsx';
+import toast from 'react-hot-toast';
 
 function CamperPage() {
   const { id } = useParams();
   const vehicles = useSelector(selectVehicles);
   const vehicle = vehicles.find((v) => v.id === id);
   const [activeTab, setActiveTab] = useState('features');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    date: '',
+    comment: '',
+  });
   if (!vehicle) return <div>Vehicle not found</div>;
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    toast.success('Booked!');
+
+    setFormData({
+      name: '',
+      email: '',
+      date: '',
+      comment: '',
+    });
+  };
   return (
     <div className={s.detailsPage}>
       <h1 className={s.vehicleName}>{vehicle.name}</h1>
@@ -85,11 +107,36 @@ function CamperPage() {
             <p className={s.formText}>
               Stay connected! We are always ready to help you.
             </p>
-            <form>
-              <input type="text" placeholder="Name*" required />
-              <input type="email" placeholder="Email*" required />
-              <input type="date" placeholder="Booking date*" required />
-              <textarea placeholder="Comment" />
+            <form onSubmit={handleSubmit}>
+              <input
+                value={formData.name}
+                name="name"
+                type="text"
+                placeholder="Name*"
+                required
+                onChange={handleChange}
+              />
+              <input
+                value={formData.email}
+                name="email"
+                type="email"
+                placeholder="Email*"
+                required
+                onChange={handleChange}
+              />
+              <input
+                type="date"
+                name="date"
+                placeholder="Booking date*"
+                required
+                onChange={handleChange}
+              />
+              <textarea
+                placeholder="Comment"
+                name="comment"
+                value={formData.comment}
+                onChange={handleChange}
+              />
               <div className={s.btnWrapper}>
                 <button type="submit">Send</button>
               </div>

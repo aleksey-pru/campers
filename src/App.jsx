@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import Loader from './components/Loader/Loader.jsx';
 import Layout from './components/Layout/Layout.jsx';
+import { Toaster } from 'react-hot-toast';
 
 const HomePage = lazy(() => import('./pages/HomePage/HomePage.jsx'));
 const Catalog = lazy(() => import('./pages/Catalog/Catalog.jsx'));
@@ -19,6 +20,7 @@ function App() {
           </Route>
         </Routes>
       </Suspense>
+      <Toaster />
     </div>
   );
 }
