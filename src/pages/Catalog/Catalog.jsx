@@ -19,25 +19,6 @@ function Catalog() {
   const location = useLocation();
   const vehiclesArray = useSelector(selectVehicles);
   const filters = useSelector((state) => state.filters);
-
-  // const filteredVehicles = useMemo(() => {
-  //   return vehiclesArray.filter((v) => {
-  //     if (filters.location && v.location !== filters.location) return false;
-  //     if (filters.form && v.form !== filters.form) return false;
-  //     const equipmentKeys = [
-  //       'refrigerator',
-  //       'kitchen',
-  //       'bathroom',
-  //       'ac',
-  //       'automatic',
-  //       'tv',
-  //     ];
-  //     for (let key of equipmentKeys) {
-  //       if (filters[key] && !v[key]) return false;
-  //     }
-  //     return true;
-  //   });
-  // }, [vehiclesArray, filters]);
   const loading = useSelector(selectIsLoading);
   const error = useSelector(selectIsError);
   const [itemsToShow, setItemsToShow] = useState(4);

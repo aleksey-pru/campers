@@ -4,8 +4,6 @@ import s from '../../pages/CamperPage/CamperPage.module.css';
 function Reviews({ reviews }) {
   return (
     <div className={s.reviews}>
-      <h3>Reviews</h3>
-
       {reviews.length === 0 ? (
         <p>No reviews yet.</p>
       ) : (
@@ -17,7 +15,7 @@ function Reviews({ reviews }) {
               </div>
               <strong>{r.reviewer_name}</strong> ⭐{r.reviewer_rating}
             </div>
-            <p>{r.comment}</p>
+            <p className={s.comment}>{r.comment}</p>
           </div>
         ))
       )}

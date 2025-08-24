@@ -39,7 +39,7 @@
 .priceFavourite {
     display: flex;
     gap: 12px;
-    align-items: baseline;
+    align-items: center;
 }
 
 .price {
@@ -57,6 +57,10 @@
     color: #777;
 }
 
+.favoriteBtn {
+    background-color: white;
+    display: flex;
+}
 
 .description {
     color: var(--text);
